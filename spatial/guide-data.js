@@ -158,83 +158,26 @@
   "routes": {
     "short": {
       "id": "short",
-      "name": "起步短线",
+      "name": "2–4号短距离测试",
       "order": [
-        0,
-        1
+        2,
+        3,
+        4
       ],
-      "lengthM": 12
+      "lengthM": 31.923629831
     },
     "full": {
       "id": "full",
-      "name": "一楼外围环线",
+      "name": "2–4号短距离测试",
       "order": [
-        0,
-        1,
         2,
         3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        0
+        4
       ],
-      "lengthM": 198.671787574
+      "lengthM": 31.923629831
     }
   },
   "segments": [
-    {
-      "from": 0,
-      "to": 1,
-      "path": [
-        {
-          "x": 475,
-          "y": 425
-        },
-        {
-          "x": 385,
-          "y": 425
-        }
-      ],
-      "lengthM": 12,
-      "turn": null,
-      "signedTurnDeg": null,
-      "startHeadingDeg": 270,
-      "endHeadingDeg": 270,
-      "interiorTurns": [],
-      "hasUnmarkedTurns": false,
-      "verified": false,
-      "distanceKind": "drawing",
-      "turnBasis": "start-orientation-required"
-    },
-    {
-      "from": 1,
-      "to": 2,
-      "path": [
-        {
-          "x": 385,
-          "y": 425
-        },
-        {
-          "x": 273,
-          "y": 425
-        }
-      ],
-      "lengthM": 14.933333333,
-      "turn": "straight",
-      "signedTurnDeg": 0,
-      "startHeadingDeg": 270,
-      "endHeadingDeg": 270,
-      "interiorTurns": [],
-      "hasUnmarkedTurns": false,
-      "verified": false,
-      "distanceKind": "drawing",
-      "turnBasis": "previous-route-segment"
-    },
     {
       "from": 2,
       "to": 3,
@@ -253,8 +196,8 @@
         }
       ],
       "lengthM": 20.12602876,
-      "turn": "right",
-      "signedTurnDeg": 93.842453128,
+      "turn": null,
+      "signedTurnDeg": null,
       "startHeadingDeg": 3.842453128,
       "endHeadingDeg": 327.264773728,
       "interiorTurns": [
@@ -271,7 +214,7 @@
       "hasUnmarkedTurns": true,
       "verified": false,
       "distanceKind": "drawing",
-      "turnBasis": "previous-route-segment"
+      "turnBasis": "start-orientation-required"
     },
     {
       "from": 3,
@@ -314,230 +257,6 @@
       "verified": false,
       "distanceKind": "drawing",
       "turnBasis": "previous-route-segment"
-    },
-    {
-      "from": 4,
-      "to": 5,
-      "path": [
-        {
-          "x": 341,
-          "y": 243
-        },
-        {
-          "x": 341,
-          "y": 85
-        }
-      ],
-      "lengthM": 21.066666667,
-      "turn": "straight",
-      "signedTurnDeg": -20.85445804,
-      "startHeadingDeg": 0,
-      "endHeadingDeg": 0,
-      "interiorTurns": [],
-      "hasUnmarkedTurns": false,
-      "verified": false,
-      "distanceKind": "drawing",
-      "turnBasis": "previous-route-segment"
-    },
-    {
-      "from": 5,
-      "to": 6,
-      "path": [
-        {
-          "x": 341,
-          "y": 85
-        },
-        {
-          "x": 408,
-          "y": 85
-        }
-      ],
-      "lengthM": 8.933333333,
-      "turn": "right",
-      "signedTurnDeg": 90,
-      "startHeadingDeg": 90,
-      "endHeadingDeg": 90,
-      "interiorTurns": [],
-      "hasUnmarkedTurns": false,
-      "verified": false,
-      "distanceKind": "drawing",
-      "turnBasis": "previous-route-segment"
-    },
-    {
-      "from": 6,
-      "to": 7,
-      "path": [
-        {
-          "x": 408,
-          "y": 85
-        },
-        {
-          "x": 545,
-          "y": 85
-        }
-      ],
-      "lengthM": 18.266666667,
-      "turn": "straight",
-      "signedTurnDeg": 0,
-      "startHeadingDeg": 90,
-      "endHeadingDeg": 90,
-      "interiorTurns": [],
-      "hasUnmarkedTurns": false,
-      "verified": false,
-      "distanceKind": "drawing",
-      "turnBasis": "previous-route-segment"
-    },
-    {
-      "from": 7,
-      "to": 8,
-      "path": [
-        {
-          "x": 545,
-          "y": 85
-        },
-        {
-          "x": 620,
-          "y": 85
-        }
-      ],
-      "lengthM": 10,
-      "turn": "straight",
-      "signedTurnDeg": 0,
-      "startHeadingDeg": 90,
-      "endHeadingDeg": 90,
-      "interiorTurns": [],
-      "hasUnmarkedTurns": false,
-      "verified": false,
-      "distanceKind": "drawing",
-      "turnBasis": "previous-route-segment"
-    },
-    {
-      "from": 8,
-      "to": 9,
-      "path": [
-        {
-          "x": 620,
-          "y": 85
-        },
-        {
-          "x": 620,
-          "y": 175
-        }
-      ],
-      "lengthM": 12,
-      "turn": "right",
-      "signedTurnDeg": 90,
-      "startHeadingDeg": 180,
-      "endHeadingDeg": 180,
-      "interiorTurns": [],
-      "hasUnmarkedTurns": false,
-      "verified": false,
-      "distanceKind": "drawing",
-      "turnBasis": "previous-route-segment"
-    },
-    {
-      "from": 9,
-      "to": 10,
-      "path": [
-        {
-          "x": 620,
-          "y": 175
-        },
-        {
-          "x": 633,
-          "y": 273
-        },
-        {
-          "x": 642,
-          "y": 276
-        },
-        {
-          "x": 689,
-          "y": 277
-        }
-      ],
-      "lengthM": 20.714127305,
-      "turn": "straight",
-      "signedTurnDeg": -7.556344056,
-      "startHeadingDeg": 172.443655944,
-      "endHeadingDeg": 91.218875235,
-      "interiorTurns": [
-        {
-          "pathIndex": 1,
-          "x": 633,
-          "y": 273,
-          "afterM": 13.181131295,
-          "turn": "left",
-          "angleDeg": -64.008707121,
-          "registeredMarker": false
-        }
-      ],
-      "hasUnmarkedTurns": true,
-      "verified": false,
-      "distanceKind": "drawing",
-      "turnBasis": "previous-route-segment"
-    },
-    {
-      "from": 10,
-      "to": 11,
-      "path": [
-        {
-          "x": 689,
-          "y": 277
-        },
-        {
-          "x": 678,
-          "y": 291
-        },
-        {
-          "x": 689,
-          "y": 425
-        }
-      ],
-      "lengthM": 20.300697105,
-      "turn": "right",
-      "signedTurnDeg": 126.938351352,
-      "startHeadingDeg": 218.157226587,
-      "endHeadingDeg": 175.307137494,
-      "interiorTurns": [
-        {
-          "pathIndex": 1,
-          "x": 678,
-          "y": 291,
-          "afterM": 2.373932509,
-          "turn": "left",
-          "angleDeg": -42.850089093,
-          "registeredMarker": false
-        }
-      ],
-      "hasUnmarkedTurns": true,
-      "verified": false,
-      "distanceKind": "drawing",
-      "turnBasis": "previous-route-segment"
-    },
-    {
-      "from": 11,
-      "to": 0,
-      "path": [
-        {
-          "x": 689,
-          "y": 425
-        },
-        {
-          "x": 475,
-          "y": 425
-        }
-      ],
-      "lengthM": 28.533333333,
-      "turn": "right",
-      "signedTurnDeg": 94.692862506,
-      "startHeadingDeg": 270,
-      "endHeadingDeg": 270,
-      "interiorTurns": [],
-      "hasUnmarkedTurns": false,
-      "verified": false,
-      "distanceKind": "drawing",
-      "turnBasis": "previous-route-segment"
     }
   ],
   "source": {
@@ -545,7 +264,7 @@
     "dataUrl": "https://cinq929.github.io/college-1f-lab/architecture/floorplan.json",
     "guideUrl": "https://cinq929.github.io/college-1f-lab/guide.html",
     "accessedOn": "2026-11-14",
-    "floorplanSha256": "0a72a7ccb4243abe25ff12b2fd25fd1e0d04ac9f91985e259a8b1d057e40f1b4",
+    "floorplanSha256": "0a677d7af14e9af5a617373224c22fc2aeaf8dd4605a522628b68620cd523dd4",
     "algorithm": "原空间导览 A*，按图上通行区检查并进行视线简化",
     "coordinateSystem": "图像 x 向右、y 向下；航向 0° 朝图上、90° 朝图右"
   },

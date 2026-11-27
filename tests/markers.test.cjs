@@ -16,7 +16,7 @@ test('20 registered markers; reserved IDs never change route progress', () => {
   assert.deepEqual(Object.keys(catalog).map(Number), Array.from({length:20}, (_,i)=>i));
   assert.equal(plan.markers.length, 12);
   const tour = context.TourEngine.create({planId:plan.planId,routeId:'full',order:plan.routes.full.order,markers:plan.markers});
-  tour.observe(0);
+  tour.observe(plan.routes.full.order[0]);
   for (let id=12; id<20; id++) {
     assert.equal(catalog[id].reserved, true);
     assert.match(catalog[id].message, /尚未配置地点/);
@@ -24,7 +24,7 @@ test('20 registered markers; reserved IDs never change route progress', () => {
     assert.equal(tour.observe(id).status, 'unknown');
     assert.equal(JSON.stringify(tour.snapshot()), before);
   }
-  assert.equal(tour.observe(1).status, 'accepted');
+  assert.equal(tour.observe(plan.routes.full.order[1]).status, 'accepted');
 });
 
 test('all 20 PNGs and their five-size A4 sheets decode with the shipped detector', () => {

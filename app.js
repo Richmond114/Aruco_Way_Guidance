@@ -5,15 +5,17 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const btn=(action,text,cls='primary')=>'<button class="'+cls+'" data-go="'+action+'">'+text+'</button>';
 function startControls(resume=false){
  const action=resume?'resume':'begin-live';
- return '<div id="start-yaw-controls"><p>加载朝向校准中。</p></div><div class="tour-actions">'+
- '<button class="primary" data-go="'+action+'" data-yaw-start disabled>'+ (resume?'归零后扫描停靠点':'归零后开始扫码') +'</button>'+
- btn(action+'-skip','跳过校准，仅扫码与语音','secondary')+
- (resume?'':btn('begin-demo','先体验路线','secondary'))+'</div><p id="start-note" role="status"></p>';
+ return '<p class="start-choice-note">电脑测试无需连接 IMU。勾选上方确认框后，即可直接开始扫码与语音；没有标记时可先体验路线。</p><div class="tour-actions">'+
+ btn(action+'-skip',resume?'直接扫码确认停靠点':'直接开始扫码与语音')+
+ (resume?'':btn('begin-demo','先体验路线（无需摄像头）','secondary'))+'</div>'+
+ '<section class="yaw-setup" aria-label="可选 IMU 校准"><h2>可选：连接 IMU 并校准朝向</h2><p class="start-choice-note">需要朝向校准时，先到工具与设置连接 IMU，再选择 Yaw 变化方向并归零。未连接时，下方校准按钮暂不可用。</p>'+
+ '<div id="start-yaw-controls"><p>朝向校准模块尚未就绪；仍可使用上方直接扫码或路线演示。</p></div>'+
+ '<button class="secondary" data-go="'+action+'" data-yaw-start disabled>'+ (resume?'归零后扫描停靠点':'归零后开始扫码') +'</button></section><p id="start-note" role="status" aria-live="polite"></p>';
 }
 const talk=text=>void promptLocation({message:text},true);
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-const saveKey='xunjing-tour-v1',contentKey='xunjing-content:'+plan.planId;
+const saveKey='xunjing-tour-test-2-4-v1',contentKey='xunjing-content:'+plan.planId;
 const ui={page:'home',engine:null,demo:false,last:null,torch:false,aligned:false,scanTimer:0};
 const marker=id=>plan.markers.find(m=>m.id===id);
 const route=()=>plan.routes.full;
@@ -39,7 +41,7 @@ function save(){if(!ui.demo&&ui.engine)store(saveKey,ui.engine.snapshot())}
 function mapMarkup(){
  const order=route().order,s=state(),last=s?.currentId,next=s?.expectedId;
  const lines=order.slice(1).map((id,i)=>segment(order[i],id)).filter(Boolean);
- return '<figure class="floor-map"><svg viewBox="200 8 550 450" role="img" aria-labelledby="map-title map-desc"><title id="map-title">设计学院一楼预设参观路线</title><desc id="map-desc">沿南侧、西侧、北侧和东侧外围通道参观。数字是标记 ID，蓝线是图纸路径，黄色标出最近确认的码点，不表示连续位置。</desc><image href="spatial/floorplan.jpg" width="945" height="515"/>'+
+ return '<figure class="floor-map"><svg viewBox="200 8 550 450" role="img" aria-labelledby="map-title map-desc"><title id="map-title">设计学院一楼 2–4 号短距离测试路线</title><desc id="map-desc">从 2 号点经 3 号点到达 4 号点。数字是标记 ID，蓝线是图纸路径，黄色标出最近确认的码点，不表示连续位置。</desc><image href="spatial/floorplan.jpg" width="945" height="515"/>'+
  lines.map(p=>'<polyline points="'+p.path.map(q=>q.x+','+q.y).join(' ')+'" fill="none" stroke="#2049df" stroke-width="4" stroke-linejoin="round"/>').join('')+
  plan.markers.filter(m=>order.includes(m.id)).map(m=>'<g><circle cx="'+m.x+'" cy="'+m.y+'" r="'+(m.id===last?13:10)+'" fill="'+(m.id===last?'#ffe16d':'white')+'" stroke="'+(m.id===next?'#b85b00':'#2049df')+'" stroke-width="3"/><text x="'+m.x+'" y="'+(m.y+4)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#102c8a">'+m.id+'</text></g>').join('')+
  '</svg><figcaption>蓝线：图纸路线 · 黄点：最近确认的标记<br>未现场核验；不会随行走自动移动</figcaption></figure>';
@@ -61,7 +63,7 @@ function instruction(id,result){
  if(s.awaitingReconfirmation){item.message='请重新扫描'+spokenName(marker(s.expectedId))+'，确认当前位置。';return item}
  const next=marker(s.expectedId),leg=segment(id,s.expectedId);item.leg=leg;
  const direction=leg?.turn;
- item.travel=direction==='left'?'到此处后左转':direction==='right'?'到此处后右转':id===0?'起步沿南侧通道向图左侧':'沿当前盲道继续';
+ item.travel=direction==='left'?'到此处后左转':direction==='right'?'到此处后右转':id===route().order[0]?'起步沿盲道朝向 ID 3':'沿当前盲道继续';
  // 相对转向以使用者已确认的路线来向为前提，不从相机画面或 IMU 猜测人体朝向。
  if(ui.aligned&&!ui.voiceOnly&&['left','right'].includes(direction))item.direction=direction;
  item.directionInMessage=true;
@@ -90,7 +92,7 @@ function renderNavigation(){
  '<h1>'+(warning?'请停下确认路线':done?'本轮参观完成':last?esc(last.name):s.awaitingReconfirmation?'重新确认停靠点':'从起点开始')+'</h1>'+
  '<p class="visit-caption">'+(last?'最近'+(ui.demo?'模拟':'扫码')+'确认：ID '+last.id+' · '+time(s.lastConfirmedAt):'还未确认现场位置')+'</p>'+
  (warning?'<p class="route-warning" role="alert">'+esc(item.message)+'</p>':'')+
- (!done?'<div class="next-stop"><span>'+(s.awaitingReconfirmation?'请重新扫描':'下一站')+'</span><strong>ID '+s.expectedId+' · '+esc(next?.name)+'</strong>'+(!warning&&leg?'<p>'+esc(item.travel)+(leg.interiorTurns.length?' · 途中有转折':'')+'</p><p class="muted">图纸路线约 '+leg.lengthM.toFixed(1)+' 米 · 非实时剩余距离</p>':'')+'</div>':'<p>已按顺序回到南侧起点。</p>')+
+ (!done?'<div class="next-stop"><span>'+(s.awaitingReconfirmation?'请重新扫描':'下一站')+'</span><strong>ID '+s.expectedId+' · '+esc(next?.name)+'</strong>'+(!warning&&leg?'<p>'+esc(item.travel)+(leg.interiorTurns.length?' · 途中有转折':'')+'</p><p class="muted">图纸路线约 '+leg.lengthM.toFixed(1)+' 米 · 非实时剩余距离</p>':'')+'</div>':'<p>已按顺序完成 2 → 3 → 4 号短距离测试。</p>')+
  (!warning&&leg?'<p class="route-condition">方向以沿预设路线到达的朝向为前提。中途转折需结合盲道；仅扫码时确认节点。</p>':'')+
  '<div class="tour-actions">'+(ui.last?btn('replay','重听路线提示'):'')+(ui.demo&&!done?btn('simulate-next','模拟识别 ID '+s.expectedId,'primary yellow'):'')+(!ui.demo&&!done?btn('scan',stream?'继续扫描下一站':'开启摄像头继续','primary yellow'):'')+(last&&!warning?btn('exhibit','听本站介绍','secondary'):'')+btn('mute','停止播报','secondary')+(!ui.demo&&stream?btn('pause','暂停相机','link'):'')+(done?btn('map','开始新一轮参观','secondary'):'')+'</div>'+
  '<p id="route-speech-status" class="muted" role="status">'+esc(speechStatus||'点击“重听路线提示”可再次播放中文。')+'</p>'+
@@ -102,15 +104,15 @@ function navigate(page){
  clearTimeout(ui.scanTimer);
  if(!['scan','navigation','tools','exhibit'].includes(page)){stop();ui.torch=false;el('torch').textContent='开启手电筒'}
  ui.page=page;pages.hidden=['scan','tools'].includes(page);el('scanner').hidden=page!=='scan';el('tools').hidden=page!=='tools';el('header').hidden=page==='home';pages.innerHTML='';
- if(page==='home')pages.innerHTML='<section class="home"><h1 class="sr-only">寻径 · 设计学院一楼导览</h1><img class="hero" src="assets/home-illustration.png" alt="同伴陪同手持白手杖的参观者"><div class="home-actions">'+btn('map','首次参观')+btn('continue','继续参观','primary yellow')+btn('help','现场协助','primary red')+'</div><p class="home-note">设计学院一楼 · 沿盲道，逐站聆听</p></section>';
+ if(page==='home')pages.innerHTML='<section class="home"><h1 class="sr-only">寻径 · 设计学院一楼导览</h1><img class="hero" src="assets/home-illustration.png" alt="同伴陪同手持白手杖的参观者"><div class="home-actions">'+btn('map','首次参观')+btn('continue','继续参观','primary yellow')+btn('help','现场协助','primary red')+'</div><p class="home-note">设计学院一楼 · 2 → 3 → 4 短距离测试</p></section>';
  if(page==='map'){
   ui.engine=null;ui.last=null;
   pages.innerHTML='<section class="tour-page"><p class="eyebrow">设计学院 · 一楼</p><h1>这一程，从这里开始。</h1>'+mapMarkup()+
-  '<p class="route-condition">沿用空间导览的建筑原图与 12 个关键码。入口、码位和盲道路线仍需现场核对。</p><div class="tour-actions">'+btn('intro','准备现场参观')+btn('begin-demo','先体验路线','primary yellow')+'</div><details><summary>按顺序查看站点</summary>'+stationList()+'</details></section>';
+  '<p class="route-condition">沿用空间导览的建筑原图，本次仅测试 2 → 3 → 4 三个码点。码位和盲道路线仍需现场核对。</p><div class="tour-actions">'+btn('intro','准备现场参观')+btn('begin-demo','先体验路线','primary yellow')+'</div><details><summary>按顺序查看站点</summary>'+stationList()+'</details></section>';
  }
- if(page==='intro')pages.innerHTML='<section class="tour-page"><p class="eyebrow">参观前 · '+esc(route().name)+'</p><h1>沿着盲道，听见下一站。</h1><ol class="preparation"><li>由陪同人员确认南侧 ID 0 起点，并朝向图左侧的 ID 1。</li><li>举起手机扫描盲道旁的 ArUco 标记。识别后播报本站与下一站。</li><li>到工坊停靠点可听介绍；继续举着手机识别下一个码。</li></ol><p class="route-condition">当前为布点实验。尚未现场核实的路线，请与陪同人员一起测试。</p><label class="check-label"><input id="aligned" type="checkbox">已由陪同人员确认起点、盲道与行进方向</label>'+startControls()+'</section>';
+ if(page==='intro')pages.innerHTML='<section class="tour-page"><p class="eyebrow">参观前 · '+esc(route().name)+'</p><h1>沿着盲道，听见下一站。</h1><ol class="preparation"><li>由陪同人员确认 ID 2 起点，并面向沿盲道前往 ID 3 的方向；到达 ID 4 完成本次测试。</li><li>举起手机扫描盲道旁的 ArUco 标记。识别后播报本站与下一站。</li><li>到工坊停靠点可听介绍；继续举着手机识别下一个码。</li></ol><p class="route-condition">当前为布点实验。尚未现场核实的路线，请与陪同人员一起测试。</p><label class="check-label"><input id="aligned" type="checkbox">已由陪同人员确认起点、盲道与行进方向</label>'+startControls()+'</section>';
  if(page==='scan'){
-  el('scan-title').textContent='寻找 ID '+(state()?.expectedId??0);el('scan-sub').textContent=marker(state()?.expectedId??0)?.name||'请扫描已登记的标记';
+  el('scan-title').textContent='寻找 ID '+(state()?.expectedId??route().order[0]);el('scan-sub').textContent=marker(state()?.expectedId??route().order[0])?.name||'请扫描已登记的标记';
   if(!stream)status('请点击开始识别，允许使用摄像头。');
   ui.scanTimer=setTimeout(()=>{if(ui.page==='scan'&&stream){el('scan-title').textContent='暂未识别到标记';el('scan-sub').textContent='请先停下，缓慢调整手机方向；必要时请求现场协助。'}},15000);
  }

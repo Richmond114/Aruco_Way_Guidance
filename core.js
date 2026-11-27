@@ -233,7 +233,8 @@ function speak(message, token) {
     if(!current())return;
     let started=false;
     try {
-      const utterance=new SpeechSynthesisUtterance(message);
+      // 语音使用同义词，避免部分中文语音引擎把“前行”的“行”读成 háng。
+      const utterance=new SpeechSynthesisUtterance(message.replace(/前行/g,'前进'));
       job.utterance=utterance;
       utterance.lang='zh-CN';utterance.rate=0.92;utterance.volume=1;
       const voices=synth.getVoices?.()||[];

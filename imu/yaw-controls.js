@@ -9,7 +9,7 @@ export function mountYawControls(root) {
       <option value="-1">减小</option>
     </select>
   </label>
-  <p class="hint">首次佩戴时，可小幅向右转观察 Yaw 的增减，然后回到起始方向。</p>
+  <p class="yaw-hint">首次佩戴时，可小幅向右转观察 Yaw 的增减，然后回到起始方向。</p>
   <p data-yaw-values></p>
   <p data-yaw-status role="status"></p>
   <button type="button" data-yaw-zero disabled>以当前朝向归零</button>`;
