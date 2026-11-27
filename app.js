@@ -3,6 +3,13 @@
 const plan=window.GUIDE_PLAN,el=id=>document.getElementById(id),pages=el('pages');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(action,text,cls='primary')=>'<button class="'+cls+'" data-go="'+action+'">'+text+'</button>';
+function startControls(resume=false){
+ const action=resume?'resume':'begin-live';
+ return '<div id="start-yaw-controls"><p>加载朝向校准中。</p></div><div class="tour-actions">'+
+ '<button class="primary" data-go="'+action+'" data-yaw-start disabled>'+ (resume?'归零后扫描停靠点':'归零后开始扫码') +'</button>'+
+ btn(action+'-skip','跳过校准，仅扫码与语音','secondary')+
+ (resume?'':btn('begin-demo','先体验路线','secondary'))+'</div><p id="start-note" role="status"></p>';
+}
 const talk=text=>void promptLocation({message:text},true);
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
@@ -38,13 +45,16 @@ function mapMarkup(){
  '</svg><figcaption>蓝线：图纸路线 · 黄点：最近确认的标记<br>未现场核验；不会随行走自动移动</figcaption></figure>';
 }
 function stationList(s){return '<ol class="station-list">'+route().order.map((id,i)=>'<li class="'+(s&&i<=s.cursor?'visited':'')+'" '+(s&&i===s.cursor+1?'aria-current="step"':'')+'><span class="station-id">'+id+'</span><span>'+esc(marker(id).name)+(i===route().order.length-1&&id===0?'（返回）':'')+'</span></li>').join('')+'</ol>'}
-function startTour(demo,saved){
+function startTour(demo,saved,voiceOnly=false){
  stop();ui.demo=demo;ui.aligned=demo||!!el('aligned')?.checked;ui.last=null;
+ ui.voiceOnly=voiceOnly;
  ui.engine=makeEngine(saved);resetScan();if(!demo)save();navigate(demo?'navigation':'scan');
  if(demo)talk('请从'+spokenName(marker(state().expectedId))+'开始参观。');else void start();
 }
 function instruction(id,result){
  const m=marker(id),s=state(),item={name:m?.name||'未登记标记 '+id,message:'',result,markerId:id};
+ const registered=window.GUIDE_LOCATIONS?.[id];
+ if(registered?.reserved){item.name=registered.name;item.message=registered.message;return item}
  if(s.completed){item.message=(m?'您现在位于'+spokenName(m)+'。':'')+'本轮参观已完成。';return item}
  if(result.status==='unknown'){item.message='该标记未登记，请重新扫描路线标记。';return item}
  if(result.status==='unexpected'){item.message='您现在位于'+spokenName(m)+'。请停下确认路线，'+(s.awaitingReconfirmation?'请重新扫描':'下一站应为')+spokenName(marker(s.expectedId))+'。';return item}
@@ -53,7 +63,7 @@ function instruction(id,result){
  const direction=leg?.turn;
  item.travel=direction==='left'?'到此处后左转':direction==='right'?'到此处后右转':id===0?'起步沿南侧通道向图左侧':'沿当前盲道继续';
  // 相对转向以使用者已确认的路线来向为前提，不从相机画面或 IMU 猜测人体朝向。
- if(ui.aligned&&['left','right'].includes(direction))item.direction=direction;
+ if(ui.aligned&&!ui.voiceOnly&&['left','right'].includes(direction))item.direction=direction;
  item.directionInMessage=true;
  item.message='您现在位于'+spokenName(m)+'。'+(leg?walkingInstruction(leg)+'，到达'+spokenName(next)+'。':'请沿盲道前往'+spokenName(next)+'。');
  return item;
@@ -98,7 +108,7 @@ function navigate(page){
   pages.innerHTML='<section class="tour-page"><p class="eyebrow">设计学院 · 一楼</p><h1>这一程，从这里开始。</h1>'+mapMarkup()+
   '<p class="route-condition">沿用空间导览的建筑原图与 12 个关键码。入口、码位和盲道路线仍需现场核对。</p><div class="tour-actions">'+btn('intro','准备现场参观')+btn('begin-demo','先体验路线','primary yellow')+'</div><details><summary>按顺序查看站点</summary>'+stationList()+'</details></section>';
  }
- if(page==='intro')pages.innerHTML='<section class="tour-page"><p class="eyebrow">参观前 · '+esc(route().name)+'</p><h1>沿着盲道，听见下一站。</h1><ol class="preparation"><li>由陪同人员确认南侧 ID 0 起点，并朝向图左侧的 ID 1。</li><li>举起手机扫描盲道旁的 ArUco 标记。识别后播报本站与下一站。</li><li>到工坊停靠点可听介绍；继续举着手机识别下一个码。</li></ol><p class="route-condition">当前为布点实验。尚未现场核实的路线，请与陪同人员一起测试。</p><label class="check-label"><input id="aligned" type="checkbox">已由陪同人员确认起点、盲道与行进方向</label><div class="tour-actions">'+btn('begin-live','开始现场扫码')+btn('begin-demo','先体验路线','secondary')+'</div><p id="start-note" role="status"></p></section>';
+ if(page==='intro')pages.innerHTML='<section class="tour-page"><p class="eyebrow">参观前 · '+esc(route().name)+'</p><h1>沿着盲道，听见下一站。</h1><ol class="preparation"><li>由陪同人员确认南侧 ID 0 起点，并朝向图左侧的 ID 1。</li><li>举起手机扫描盲道旁的 ArUco 标记。识别后播报本站与下一站。</li><li>到工坊停靠点可听介绍；继续举着手机识别下一个码。</li></ol><p class="route-condition">当前为布点实验。尚未现场核实的路线，请与陪同人员一起测试。</p><label class="check-label"><input id="aligned" type="checkbox">已由陪同人员确认起点、盲道与行进方向</label>'+startControls()+'</section>';
  if(page==='scan'){
   el('scan-title').textContent='寻找 ID '+(state()?.expectedId??0);el('scan-sub').textContent=marker(state()?.expectedId??0)?.name||'请扫描已登记的标记';
   if(!stream)status('请点击开始识别，允许使用摄像头。');
@@ -107,7 +117,7 @@ function navigate(page){
  if(page==='navigation')renderNavigation();
  if(page==='continue'){
   const saved=savedTour();
-  pages.innerHTML='<section class="tour-page"><h1>继续参观</h1>'+(saved?'<p>上次停靠：'+esc(marker(saved.order[saved.cursor])?.name||'未知站点')+'</p><p class="muted">'+time(saved.lastConfirmedAt)+' 的历史记录。必须重新扫码确认，才会继续下一段。</p><label class="check-label"><input id="aligned" type="checkbox">陪同人员已确认当前位置与预设行进方向</label>'+btn('resume','扫描上次停靠点')+'<p id="start-note" role="status"></p>':'<p>没有可恢复的一楼参观记录。</p>')+btn('map','重新开始参观','secondary')+'</section>';
+  pages.innerHTML='<section class="tour-page"><h1>继续参观</h1>'+(saved?'<p>上次停靠：'+esc(marker(saved.order[saved.cursor])?.name||'未知站点')+'</p><p class="muted">'+time(saved.lastConfirmedAt)+' 的历史记录。必须重新扫码确认，才会继续下一段。</p><label class="check-label"><input id="aligned" type="checkbox">陪同人员已确认当前位置与预设行进方向</label>'+startControls(true):'<p>没有可恢复的一楼参观记录。</p>')+btn('map','重新开始参观','secondary')+'</section>';
  }
  if(page==='help')pages.innerHTML='<section class="tour-page"><h1>现场协助</h1><p>向附近工作人员播放求助语音。</p><div class="tour-actions">'+btn('sos','播放求助语音','primary red')+btn('mute','停止播报','secondary')+'</div><p id="help-status" role="status">声音仅在本机播放。</p></section>';
  if(page==='exhibit'){
@@ -115,6 +125,7 @@ function navigate(page){
   pages.innerHTML='<section class="tour-page"><p class="eyebrow">'+(ui.demo?'演示 · ':'')+'本站介绍 / ID '+id+'</p><h1>'+esc(m?.name)+'</h1>'+(text?'<p class="exhibit-copy">'+esc(text)+'</p>':'<p>本站尚未录入展品讲解。</p><p class="muted">可在工具与设置中录入小组确认后的介绍文案。</p>')+'<details><summary>查看布点说明</summary><p>'+esc(m?.reason)+'</p></details><div class="tour-actions">'+(text?btn('read-exhibit','重听本站介绍'):'')+btn('navigation','返回路线','primary yellow')+btn('mute','停止播报','secondary')+'</div></section>';
  }
  if(page==='tools')renderEditor();
+ window.dispatchEvent(new Event('guide-page-changed'));
  window.scrollTo(0,0);const heading=(page==='scan'?el('scanner'):page==='tools'?el('tools'):pages).querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
 }
 function renderEditor(){
@@ -126,9 +137,17 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-go]')?.dataset.go;if(!action)return;
  if(action==='begin-demo'){startTour(true);return}
- if(action==='begin-live'||action==='resume'){
+ if(['begin-live','resume','begin-live-skip','resume-skip'].includes(action)){
   if(!el('aligned')?.checked){el('start-note').textContent='请先由陪同人员确认起点、路线与行进方向，或选择路线演示。';el('aligned')?.focus();return}
-  const saved=action==='resume'?savedTour():undefined;if(action==='resume'&&!saved){navigate('map');return}startTour(false,saved);return;
+  const resume=action.startsWith('resume');
+  const saved=resume?savedTour():undefined;
+  if(resume&&!saved){navigate('map');return}
+  const voiceOnly=action.endsWith('-skip');
+  if(voiceOnly)window.clearGuideYawReference?.();
+  else if(!window.guideYawReady?.()){
+   el('start-note').textContent='请先用实时 Yaw 归零，或选择跳过校准。';return;
+  }
+  startTour(false,saved,voiceOnly);return;
  }
  if(action==='scan'){if(!ui.engine||ui.demo){navigate('intro');return}navigate('scan');if(!stream){resetScan();void start()}return}
  if(action==='demo'){navigate('map');return}

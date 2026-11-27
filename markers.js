@@ -7,8 +7,10 @@
     document.getElementById('print-markers').disabled = true;
     return;
   }
-  document.getElementById('plan-version').textContent = `坐标版本：${plan.planId} · ${plan.markers.length} 个关键标记`;
-  for (const marker of plan.markers) {
+  const markers = Object.entries(window.GUIDE_LOCATIONS).map(([id, item]) => ({id: Number(id), ...item}));
+  document.getElementById('plan-version').textContent = `坐标版本：${plan.planId} · ${markers.length} 个标记（${plan.markers.length} 个路线码，${markers.filter(m => m.reserved).length} 个预留码）`;
+  document.getElementById('print-markers').textContent = `打印全部 ${markers.length} 个标记`;
+  for (const marker of markers) {
     const card = document.createElement('article');
     const title = document.createElement('h2');
     title.textContent = `ID ${marker.id} · ${marker.name}`;
@@ -19,7 +21,12 @@
     image.height = 1000;
     const caption = document.createElement('p');
     caption.className = 'sheet-caption';
-    caption.textContent = '黑色码体 80 × 80 mm；含白边图片 100 × 100 mm。打印后实量，并在工具与设置填写实际黑框边长。';
+    caption.textContent = (marker.reserved ? '预留码：尚未配置地点，不用于导航。' : '') + '黑色码体 80 × 80 mm；含白边图片 100 × 100 mm。打印后实量，并在工具与设置填写实际黑框边长。';
+    if (marker.reserved) {
+      const note = document.createElement('p');
+      note.textContent = '预留码 · 尚未配置地点，不推进路线';
+      card.append(note);
+    }
     const picture = document.createElement('a');
     picture.href = image.src;
     picture.textContent = `单独查看 ID ${marker.id}`;

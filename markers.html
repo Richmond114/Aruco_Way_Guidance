@@ -24,17 +24,18 @@
 <body>
   <header><a href="index.html">← 返回导览</a><h1>一楼路线 · ArUco 标记</h1></header>
   <section class="intro" aria-label="打印与尺寸说明">
-    <p>此页对应建筑原图一层的 12 个关键码，使用现有 <strong>ArUco / DICT_ARUCO_ORIGINAL</strong> 字典。旧版 ID 0–4 的黑白图案保持一致，地点含义已按本次一楼路线更新，请核对现场标签。</p>
+    <p>内置 20 个标记（ID 0–19）：ID 0–11 为建筑原图一层的 12 个路线码，ID 12–19 为预留码，尚未配置地点，扫码不推进路线。全部使用现有 <strong>ArUco / DICT_ARUCO_ORIGINAL</strong> 字典。已有码图案及路线关系保持不变。</p>
     <p><strong>下载 A4 页：</strong>每张含 30、40、50、60、80 mm 五种黑色码体尺寸。按“实际大小 / 100%”打印，关闭适合页面，并用直尺核对底部的 50 mm 校验线。</p>
     <p><strong>直接打印此网页：</strong>每码一页，黑色码体设计为 80 mm（含白边图片总宽 100 mm）。打印后仍须实量。导览测距默认输入是 50 mm；使用 80 mm 打印码时，请在“工具与设置”改为实际黑色码体边长。图中的候选尺寸不是自动确认的安装尺寸。</p>
     <p>只量黑色正方形本体，不含白边、裁剪框和纸张；请保留外围白边。</p>
-    <button id="print-markers" type="button">打印全部 12 个标记</button>
+    <button id="print-markers" type="button">打印全部 20 个标记</button>
     <p id="plan-version"></p>
   </section>
   <p class="print-note">屏幕显示尺寸不代表实际毫米数。可用另一个屏幕展示单个码，测试识别与逐站进度。</p>
   <main id="marker-list" aria-label="一楼路线标记列表"></main>
   <noscript><p>请启用 JavaScript 显示各站标记，或直接打开 markers 文件夹。</p></noscript>
   <script src="spatial/guide-data.js"></script>
-  <script src="markers.js"></script>
+  <script src="locations.js?v=markers20"></script>
+  <script src="markers.js?v=markers20"></script>
 </body>
 </html>

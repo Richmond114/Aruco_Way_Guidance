@@ -1,5 +1,25 @@
 import {imuReceiver} from './receiver.js';
-import './orientation-panel.js';
+import {mountYawControls} from './yaw-controls.js';
+import {clearYawReference, yawEvents, yawTracker} from './yaw-session.js';
+
+const renderToolsYaw = mountYawControls(document.getElementById('tools-yaw-controls'));
+let renderStartYaw;
+window.guideYawReady = () => yawTracker.snapshot().usable;
+window.clearGuideYawReference = clearYawReference;
+function renderStartCalibration() {
+  const root = document.getElementById('start-yaw-controls');
+  renderStartYaw = root ? mountYawControls(root) : null;
+  renderYaw();
+}
+function renderYaw() {
+  renderToolsYaw();
+  renderStartYaw?.();
+  const begin = document.querySelector('[data-yaw-start]');
+  if (begin) begin.disabled = !window.guideYawReady();
+}
+window.addEventListener('guide-page-changed', renderStartCalibration);
+yawEvents.addEventListener('change', renderYaw);
+renderStartCalibration();
 
 const $ = id => document.getElementById('imu-' + id);
 const client = imuReceiver;
@@ -114,6 +134,5 @@ $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(latestHex); log('已复制最新有效包 HEX'); }
   catch { log('无法访问剪贴板，请从原始数据区域手动复制'); }
 });
-window.addEventListener('pagehide', () => client.disconnect());
 setInterval(updateStatus, 250);
 updateStatus();

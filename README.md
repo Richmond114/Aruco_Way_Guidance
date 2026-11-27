@@ -12,16 +12,18 @@
 
 ## 目录
 
-ESP32 姿态接收与阶段 3 相对朝向测试已接入“工具与设置”的 IMU 面板；手机验收步骤及共享接口见 [IMU 接收与朝向说明](imu/README.md)。当前等待相对朝向的手机与硬件测试，再进入动态空间音频阶段。
+“工具与设置”提供 IMU 蓝牙、Yaw 归零与独立空间音频测试。现场参观也可在开始扫码前归零。手机验收步骤见 [IMU 与空间音频说明](imu/README.md)。
 
 - assets：首页插画。
 - spatial：一楼地图、路线数据与来源及重建脚本。
 - vendor：浏览器识别与 OpenCV 依赖、许可文件。
 - imu：外置传感器蓝牙面板。
-- markers / print_sheets：12 个 ArUco 标记和打印页。
+- markers / print_sheets：20 个 ArUco 标记（ID 0–19）和 A4 打印页；0–11 保留现有路线，12–19 为预留码，识别后只提示尚未配置地点，不推进路线。
 - lab.html：标定与测距实验。
 
 讲解文案与参观记录保存在各设备的浏览器中，不会随这些静态文件同步。
+
+打开 `markers.html` 可查看、下载或打印全部 20 个码。预留码没有地图坐标、地点或转向指令；正式启用时需配置地点与路线，不能仅修改名称。Windows 下运行 `powershell -File tools/generate-markers.ps1` 可按现有识别字典补齐缺失码图和打印页，不覆盖已有文件。标记回归测试：`node --test tests/markers.test.cjs`。
 
 ## 来源
 

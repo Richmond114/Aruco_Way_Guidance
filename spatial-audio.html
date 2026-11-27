@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空间音频测试 · 寻径</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="imu/panel.css">
+  <script type="module" src="imu/spatial-test.js"></script>
+</head>
+<body>
+  <main class="phone">
+    <section class="panel imu-panel">
+      <a href="index.html">← 返回导览</a>
+      <h1>空间音频测试</h1>
+      <p>戴上双声道耳机，让头和身体大致同向。请先断开其他页面或应用中的 IMU 连接。</p>
+      <p id="connection" role="status">未连接</p>
+      <div class="buttons">
+        <button id="connect" type="button" disabled>连接 IMU</button>
+        <button id="disconnect" type="button" disabled>断开</button>
+      </div>
+      <div id="yaw-controls" class="card"></div>
+      <label>相对目标角度（右正左负）
+        <input id="target" type="number" min="-180" max="180" step="any" value="90">
+      </label>
+      <div class="buttons">
+        <button id="left" type="button" disabled>左转 90°</button>
+        <button id="right" type="button" disabled>右转 90°</button>
+        <button id="set-target" type="button" disabled>设置目标</button>
+      </div>
+      <p id="target-error"></p>
+      <div class="buttons">
+        <button id="start-cue" type="button" disabled>开始播放</button>
+        <button id="stop-cue" type="button">停止</button>
+      </div>
+      <p id="cue-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
