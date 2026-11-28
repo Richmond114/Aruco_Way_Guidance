@@ -62,8 +62,8 @@ export function buildGuideData(data, sourceHash) {
     verified: false, usage: '预设路线受控实验；位置、入口、比例尺、安装尺寸和朝向待现场核验',
     image: data.image, localImage: 'spatial/floorplan.jpg', scale: data.scale,
     markers: data.markers, routes: {
-      short: { id: 'short', name: '2–4号短距离测试', order: shortOrder, lengthM: routeLength(shortOrder) },
-      full: { id: 'full', name: '2–4号短距离测试', order: [...data.tour], lengthM: routeLength(data.tour) }
+      short: { id: 'short', name: '设计学院左侧增密路线（2→4）', order: shortOrder, lengthM: routeLength(shortOrder) },
+      full: { id: 'full', name: '设计学院左侧增密路线（2→4）', order: [...data.tour], lengthM: routeLength(data.tour) }
     }, segments,
     source: { url: 'https://cinq929.github.io/college-1f-lab/',
       dataUrl: 'https://cinq929.github.io/college-1f-lab/architecture/floorplan.json',

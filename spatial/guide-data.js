@@ -62,7 +62,8 @@
       "sizeMm": 80,
       "yawDeg": 0,
       "reason": "进西侧纵向通道前停靠确认方向，不进入中央台阶",
-      "stage": "新版候选；ID 与旧图独立；尺寸／朝向／位置未现场核实"
+      "stage": "新版候选；ID 与旧图独立；尺寸／朝向／位置未现场核实",
+      "spatialHint": "您现在位于西侧通道起点，右侧是大厅台阶外缘，请面向北侧沿通道起步。"
     },
     {
       "id": 3,
@@ -72,7 +73,8 @@
       "sizeMm": 80,
       "yawDeg": 0,
       "reason": "转向咖啡厅外侧通道；现场核查柱子与门扇",
-      "stage": "新版候选；ID 与旧图独立；尺寸／朝向／位置未现场核实"
+      "stage": "新版候选；ID 与旧图独立；尺寸／朝向／位置未现场核实",
+      "spatialHint": "左侧通往西翼工坊与卫生间方向，向右转将进入东西横向通道前往咖啡厅。"
     },
     {
       "id": 4,
@@ -82,7 +84,8 @@
       "sizeMm": 80,
       "yawDeg": 0,
       "reason": "在房间外停靠，避免桌椅和门口人流",
-      "stage": "新版候选；ID 与旧图独立；尺寸／朝向／位置未现场核实"
+      "stage": "新版候选；ID 与旧图独立；尺寸／朝向／位置未现场核实",
+      "spatialHint": "左侧是咖啡厅区域，右侧是教工之家，您已到达左侧增密路线终点。"
     },
     {
       "id": 5,
@@ -153,39 +156,222 @@
       "yawDeg": 0,
       "reason": "沿南侧外围通道返回，不穿越中央台体",
       "stage": "新版候选；ID 与旧图独立；尺寸／朝向／位置未现场核实"
+    },
+    {
+      "id": 12,
+      "name": "西侧通道南段",
+      "x": 275,
+      "y": 392,
+      "sizeMm": 80,
+      "yawDeg": 0,
+      "spatialHint": "左侧是西侧外墙，右侧是大厅台阶外缘，请保持直行不要向右偏离。",
+      "reason": "西侧外缘通道南段增密锚点，距 2 号起点约 4.4 米，帮助起步后快速确认直线方向",
+      "stage": "左侧增密新增；尺寸／朝向／位置待现场核实"
+    },
+    {
+      "id": 13,
+      "name": "西侧通道中段",
+      "x": 277,
+      "y": 358,
+      "sizeMm": 80,
+      "yawDeg": 0,
+      "spatialHint": "您正走在西侧通道中段，左侧为外墙，右侧为大厅台阶区域。",
+      "reason": "西侧外缘通道中段增密锚点，缩短无码盲区至约 4.5 米，维持行进安全感",
+      "stage": "左侧增密新增；尺寸／朝向／位置待现场核实"
+    },
+    {
+      "id": 14,
+      "name": "西侧通道北段",
+      "x": 280,
+      "y": 324,
+      "sizeMm": 80,
+      "yawDeg": 0,
+      "spatialHint": "前方约 4.4 米接近西侧门口立柱，请放慢脚步准备绕行。",
+      "reason": "西侧外缘通道北段增密锚点，提前预警前方立柱与转折",
+      "stage": "左侧增密新增；尺寸／朝向／位置待现场核实"
+    },
+    {
+      "id": 15,
+      "name": "西侧柱旁转折点",
+      "x": 282,
+      "y": 291,
+      "sizeMm": 80,
+      "yawDeg": 0,
+      "spatialHint": "左侧紧邻西侧门口立柱，请向左前方避让立柱，前方 2.2 米到达西侧横向通道口。",
+      "reason": "西侧门口柱东侧绕行拐点，消除 2 到 3 号间未标记转折",
+      "stage": "左侧增密新增；尺寸／朝向／位置待现场核实"
+    },
+    {
+      "id": 16,
+      "name": "西侧横向通道中段",
+      "x": 299,
+      "y": 276,
+      "sizeMm": 80,
+      "yawDeg": 0,
+      "spatialHint": "左侧是咖啡厅南侧外墙，右侧是大厅台阶北缘，前方约 3.3 米到达走廊转角。",
+      "reason": "东西横向通道西段增密锚点，强化从西侧通道转向咖啡厅走廊的空间过渡",
+      "stage": "左侧增密新增；尺寸／朝向／位置待现场核实"
+    },
+    {
+      "id": 17,
+      "name": "咖啡厅走廊转角",
+      "x": 324,
+      "y": 276,
+      "sizeMm": 80,
+      "yawDeg": 0,
+      "spatialHint": "这里是东西通道与咖啡厅走廊交汇处，左转即可进入咖啡厅外侧走廊。",
+      "reason": "咖啡厅外侧走廊南口转角，消除 3 到 4 号间未标记左转拐点",
+      "stage": "左侧增密新增；尺寸／朝向／位置待现场核实"
+    },
+    {
+      "id": 18,
+      "name": "咖啡厅走廊南段",
+      "x": 333,
+      "y": 264,
+      "sizeMm": 80,
+      "yawDeg": 0,
+      "spatialHint": "左侧是咖啡厅区域，右侧是教工之家外墙，前方约 3 米到达咖啡厅外侧停靠点。",
+      "reason": "咖啡厅外侧走廊南段增密锚点，确认已顺畅进入纵向走廊并接近 4 号终点",
+      "stage": "左侧增密新增；尺寸／朝向／位置待现场核实"
     }
   ],
   "routes": {
     "short": {
       "id": "short",
-      "name": "2–4号短距离测试",
+      "name": "设计学院左侧增密路线（2→4）",
       "order": [
         2,
+        12,
+        13,
+        14,
+        15,
         3,
+        16,
+        17,
+        18,
         4
       ],
-      "lengthM": 31.923629831
+      "lengthM": 31.92622877
     },
     "full": {
       "id": "full",
-      "name": "2–4号短距离测试",
+      "name": "设计学院左侧增密路线（2→4）",
       "order": [
         2,
+        12,
+        13,
+        14,
+        15,
         3,
+        16,
+        17,
+        18,
         4
       ],
-      "lengthM": 31.923629831
+      "lengthM": 31.92622877
     }
   },
   "segments": [
     {
       "from": 2,
-      "to": 3,
+      "to": 12,
       "path": [
         {
           "x": 273,
           "y": 425
         },
+        {
+          "x": 275,
+          "y": 392
+        }
+      ],
+      "lengthM": 4.408073401,
+      "turn": null,
+      "signedTurnDeg": null,
+      "startHeadingDeg": 3.468229259,
+      "endHeadingDeg": 3.468229259,
+      "interiorTurns": [],
+      "hasUnmarkedTurns": false,
+      "verified": false,
+      "distanceKind": "drawing",
+      "turnBasis": "start-orientation-required"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "path": [
+        {
+          "x": 275,
+          "y": 392
+        },
+        {
+          "x": 277,
+          "y": 358
+        }
+      ],
+      "lengthM": 4.541169698,
+      "turn": "straight",
+      "signedTurnDeg": -0.101768595,
+      "startHeadingDeg": 3.366460663,
+      "endHeadingDeg": 3.366460663,
+      "interiorTurns": [],
+      "hasUnmarkedTurns": false,
+      "verified": false,
+      "distanceKind": "drawing",
+      "turnBasis": "previous-route-segment"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "path": [
+        {
+          "x": 277,
+          "y": 358
+        },
+        {
+          "x": 280,
+          "y": 324
+        }
+      ],
+      "lengthM": 4.550946178,
+      "turn": "straight",
+      "signedTurnDeg": 1.675990406,
+      "startHeadingDeg": 5.042451069,
+      "endHeadingDeg": 5.042451069,
+      "interiorTurns": [],
+      "hasUnmarkedTurns": false,
+      "verified": false,
+      "distanceKind": "drawing",
+      "turnBasis": "previous-route-segment"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "path": [
+        {
+          "x": 280,
+          "y": 324
+        },
+        {
+          "x": 282,
+          "y": 291
+        }
+      ],
+      "lengthM": 4.408073401,
+      "turn": "straight",
+      "signedTurnDeg": -1.57422181,
+      "startHeadingDeg": 3.468229259,
+      "endHeadingDeg": 3.468229259,
+      "interiorTurns": [],
+      "hasUnmarkedTurns": false,
+      "verified": false,
+      "distanceKind": "drawing",
+      "turnBasis": "previous-route-segment"
+    },
+    {
+      "from": 15,
+      "to": 3,
+      "path": [
         {
           "x": 282,
           "y": 291
@@ -195,39 +381,93 @@
           "y": 277
         }
       ],
-      "lengthM": 20.12602876,
-      "turn": null,
-      "signedTurnDeg": null,
-      "startHeadingDeg": 3.842453128,
+      "lengthM": 2.21910893,
+      "turn": "left",
+      "signedTurnDeg": -36.203455531,
+      "startHeadingDeg": 327.264773728,
       "endHeadingDeg": 327.264773728,
-      "interiorTurns": [
-        {
-          "pathIndex": 1,
-          "x": 282,
-          "y": 291,
-          "afterM": 17.906919829,
-          "turn": "left",
-          "angleDeg": -36.5776794,
-          "registeredMarker": false
-        }
-      ],
-      "hasUnmarkedTurns": true,
+      "interiorTurns": [],
+      "hasUnmarkedTurns": false,
       "verified": false,
       "distanceKind": "drawing",
-      "turnBasis": "start-orientation-required"
+      "turnBasis": "previous-route-segment"
     },
     {
       "from": 3,
-      "to": 4,
+      "to": 16,
       "path": [
         {
           "x": 273,
           "y": 277
         },
         {
+          "x": 299,
+          "y": 276
+        }
+      ],
+      "lengthM": 3.469229822,
+      "turn": "right",
+      "signedTurnDeg": 120.53262811,
+      "startHeadingDeg": 87.797401838,
+      "endHeadingDeg": 87.797401838,
+      "interiorTurns": [],
+      "hasUnmarkedTurns": false,
+      "verified": false,
+      "distanceKind": "drawing",
+      "turnBasis": "previous-route-segment"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "path": [
+        {
+          "x": 299,
+          "y": 276
+        },
+        {
+          "x": 324,
+          "y": 276
+        }
+      ],
+      "lengthM": 3.333333333,
+      "turn": "straight",
+      "signedTurnDeg": 2.202598162,
+      "startHeadingDeg": 90,
+      "endHeadingDeg": 90,
+      "interiorTurns": [],
+      "hasUnmarkedTurns": false,
+      "verified": false,
+      "distanceKind": "drawing",
+      "turnBasis": "previous-route-segment"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "path": [
+        {
           "x": 324,
           "y": 276
         },
+        {
+          "x": 333,
+          "y": 264
+        }
+      ],
+      "lengthM": 2,
+      "turn": "left",
+      "signedTurnDeg": -53.130102354,
+      "startHeadingDeg": 36.869897646,
+      "endHeadingDeg": 36.869897646,
+      "interiorTurns": [],
+      "hasUnmarkedTurns": false,
+      "verified": false,
+      "distanceKind": "drawing",
+      "turnBasis": "previous-route-segment"
+    },
+    {
+      "from": 18,
+      "to": 4,
+      "path": [
         {
           "x": 333,
           "y": 264
@@ -237,23 +477,13 @@
           "y": 243
         }
       ],
-      "lengthM": 11.797601071,
-      "turn": "right",
-      "signedTurnDeg": 121.611923558,
-      "startHeadingDeg": 88.876697286,
+      "lengthM": 2.996294007,
+      "turn": "straight",
+      "signedTurnDeg": -16.015439606,
+      "startHeadingDeg": 20.85445804,
       "endHeadingDeg": 20.85445804,
-      "interiorTurns": [
-        {
-          "pathIndex": 1,
-          "x": 324,
-          "y": 276,
-          "afterM": 6.801307064,
-          "turn": "left",
-          "angleDeg": -52.00679964,
-          "registeredMarker": false
-        }
-      ],
-      "hasUnmarkedTurns": true,
+      "interiorTurns": [],
+      "hasUnmarkedTurns": false,
       "verified": false,
       "distanceKind": "drawing",
       "turnBasis": "previous-route-segment"
@@ -264,7 +494,7 @@
     "dataUrl": "https://cinq929.github.io/college-1f-lab/architecture/floorplan.json",
     "guideUrl": "https://cinq929.github.io/college-1f-lab/guide.html",
     "accessedOn": "2026-11-14",
-    "floorplanSha256": "0a677d7af14e9af5a617373224c22fc2aeaf8dd4605a522628b68620cd523dd4",
+    "floorplanSha256": "b5a1243547bf076a4ddff59f93acb023e500fd38e6fad94bbf5e0653bd5b70f0",
     "algorithm": "原空间导览 A*，按图上通行区检查并进行视线简化",
     "coordinateSystem": "图像 x 向右、y 向下；航向 0° 朝图上、90° 朝图右"
   },
