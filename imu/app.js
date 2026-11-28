@@ -33,6 +33,10 @@ async function startGuideSpatialCue(targetDeg) {
 }
 window.startGuideSpatialCue = startGuideSpatialCue;
 window.stopGuideSpatialCue = stopGuideSpatialCue;
+window.getGuideSpatialSource = () => {
+  const s = yawTracker.snapshot();
+  return s.usable && s.source ? s.source : null;
+};
 yawEvents.addEventListener('change', () => {
   if (!navSpatialCue || navSpatialCue.state !== 'playing') return;
   const snap = yawTracker.snapshot();
