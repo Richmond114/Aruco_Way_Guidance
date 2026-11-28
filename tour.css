@@ -10,3 +10,20 @@
 .yaw-setup [data-yaw-zero]{background:#2049df;color:white;border-radius:12px;padding:12px 16px;min-height:48px}
 .yaw-setup button:disabled{background:#e8eaf0;color:#52617b;opacity:1;cursor:not-allowed}
 .yaw-setup [data-yaw-start]{margin-top:14px;width:100%}
+
+/* Live compact camera preview on navigation page while walking */
+.phone.has-mini-cam{display:flex;flex-direction:column}
+.phone.has-mini-cam #header{order:1}
+.phone.has-mini-cam #scanner.mini-cam{order:2;min-height:0;padding:54px 16px 0;background:transparent}
+.phone.has-mini-cam #pages{order:3;min-height:0}
+.phone.has-mini-cam footer{order:4}
+.phone.has-mini-cam .tour-page{padding-top:16px}
+#scanner.mini-cam .view{height:210px;border-radius:16px;border:2px solid #2049df;box-shadow:0 4px 14px rgba(23,61,183,.15)}
+#scanner.mini-cam .bar,
+#scanner.mini-cam .panel,
+#scanner.mini-cam #scan-title,
+#scanner.mini-cam #scan-sub,
+#scanner.mini-cam .torch-symbol,
+#scanner.mini-cam #torch,
+#scanner.mini-cam .link,
+#scanner.mini-cam .scan-controls{display:none!important}

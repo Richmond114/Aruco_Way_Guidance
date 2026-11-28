@@ -21,7 +21,8 @@ let announcedItem = null;
 let unknownCandidateId = null, unknownCandidateCount = 0;
 const unknownAnnouncedAt = new Map();
 let session = 0, starting = false;
-let audioContext = null, toneBuffer = null, activeTone = null, playback = 0;
+let audioContext = null, toneBuffer = null, activeTone = null, activeVoiceNode = null, activeVoiceTimer = null, playback = 0;
+const voiceBufferCache = new Map();
 let spatialStatus = '空间音频尚未启用', speechStatus = '';
 // 保留正在播放的 utterance，直到结束；避免移动浏览器提前回收对象。
 let activeSpeech = null;
@@ -107,6 +108,8 @@ function audioStatus(spatial, speech = speechStatus) {
 function cancelPrompt() {
   playback++;
   if (activeTone) activeTone.cancel();
+  if (activeVoiceTimer) { clearInterval(activeVoiceTimer); activeVoiceTimer = null; }
+  if (activeVoiceNode) { try { activeVoiceNode.onended = null; activeVoiceNode.stop(); activeVoiceNode.disconnect(); } catch(e) {} activeVoiceNode = null; }
   window.stopGuideSpatialCue?.();
   const synth=window.speechSynthesis,job=activeSpeech;
   activeSpeech=null;
@@ -271,11 +274,101 @@ function speak(message, token) {
 function locationMessage(item) {
   return item.message+(item.directionInMessage ? '' : (DIRECTIONS[item.direction] || ''));
 }
+
+function voiceCoords(direction) {
+  const dyn = window.getGuideSpatialSource?.();
+  if (dyn && Number.isFinite(dyn.x) && Number.isFinite(dyn.z)) {
+    return {x: dyn.x * 1.4, y: 0, z: dyn.z * 1.4};
+  }
+  if (direction === 'left') return {x: -1.4, y: 0, z: -0.25};
+  if (direction === 'right') return {x: 1.4, y: 0, z: -0.25};
+  return {x: 0, y: 0, z: -1.0};
+}
+function applyPannerPos(panner, pos) {
+  if (panner.positionX) {
+    const t = audioContext.currentTime;
+    panner.positionX.setTargetAtTime(pos.x, t, 0.04);
+    panner.positionY.setTargetAtTime(pos.y, t, 0.04);
+    panner.positionZ.setTargetAtTime(pos.z, t, 0.04);
+  } else {
+    panner.setPosition(pos.x, pos.y, pos.z);
+  }
+}
+async function playSpatialVoice(audioUrl, direction, token, fallbackText) {
+  if (token !== playback) return false;
+  try {
+    if (!audioContext || audioContext.state !== 'running') {
+      const ok = await prepareAudio(token);
+      if (!ok || token !== playback) throw new Error('音频未就绪');
+    }
+    let buf = voiceBufferCache.get(audioUrl);
+    if (!buf) {
+      const resp = await fetch(audioUrl);
+      if (!resp.ok) throw new Error('音频加载失败');
+      const arr = await resp.arrayBuffer();
+      if (token !== playback) return false;
+      buf = await audioContext.decodeAudioData(arr);
+      voiceBufferCache.set(audioUrl, buf);
+    }
+    if (token !== playback) return false;
+    const panner = audioContext.createPanner();
+    panner.panningModel = 'HRTF';
+    panner.distanceModel = 'inverse';
+    panner.refDistance = 1;
+    panner.rolloffFactor = 0.5;
+    const initPos = voiceCoords(direction);
+    if (panner.positionX) {
+      panner.positionX.value = initPos.x;
+      panner.positionY.value = initPos.y;
+      panner.positionZ.value = initPos.z;
+    } else {
+      panner.setPosition(initPos.x, initPos.y, initPos.z);
+    }
+    const gain = audioContext.createGain();
+    gain.gain.value = 1.25;
+    const src = audioContext.createBufferSource();
+    src.buffer = buf;
+    src.connect(panner);
+    panner.connect(gain);
+    gain.connect(audioContext.destination);
+    activeVoiceNode = src;
+    activeVoiceTimer = setInterval(() => {
+      if (token !== playback || activeVoiceNode !== src) {
+        clearInterval(activeVoiceTimer);
+        activeVoiceTimer = null;
+        return;
+      }
+      applyPannerPos(panner, voiceCoords(direction));
+    }, 60);
+    const dirLabel = direction === 'left' ? '左侧空间人声' : direction === 'right' ? '右侧空间人声' : '正前方空间人声';
+    audioStatus('空间人声播报中（' + dirLabel + '）', '正在播报中文');
+    src.onended = () => {
+      if (activeVoiceTimer) { clearInterval(activeVoiceTimer); activeVoiceTimer = null; }
+      if (activeVoiceNode === src) activeVoiceNode = null;
+      try { src.disconnect(); panner.disconnect(); gain.disconnect(); } catch(e) {}
+      if (token === playback) audioStatus('空间音频已就绪，请使用双声道耳机', '本次空间人声播放结束');
+    };
+    src.start();
+    return true;
+  } catch(e) {
+    if (token === playback && fallbackText) speak(fallbackText, token);
+    return false;
+  }
+}
+
 async function promptLocation(item, unlock=false) {
   cancelPrompt();
   const token=playback;
   // 自动识别不重试解锁；重播按钮允许通过用户手势恢复音频。
   // 无方向音时，在点击回调中直接启动语音，不等待 Web Audio 的异步恢复。
+  if (item.audioUrl) {
+    if (unlock) await prepareAudio(token);
+    if (token!==playback) return;
+    if (DIRECTIONS[item.direction]) await playDirection(item.direction,token);
+    if (token!==playback) return;
+    await playSpatialVoice(item.audioUrl, item.voiceDirection || item.direction || 'front', token, locationMessage(item));
+    return;
+  }
   if (unlock&&!DIRECTIONS[item.direction]){speak(locationMessage(item),token);return;}
   if (unlock) await prepareAudio(token);
   if (token!==playback) return;
@@ -284,8 +377,12 @@ async function promptLocation(item, unlock=false) {
 }
 function replayLocationSpeech(item) {
   cancelPrompt();
-  // 手动恢复优先保证中文播报，跳过方向音及其异步等待。
-  speak(locationMessage(item),playback);
+  const token = playback;
+  if (item?.audioUrl) {
+    void playSpatialVoice(item.audioUrl, item.voiceDirection || item.direction || 'front', token, locationMessage(item));
+    return;
+  }
+  speak(locationMessage(item), token);
 }
 async function testDirection(direction) {
   cancelPrompt();
