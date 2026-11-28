@@ -186,7 +186,7 @@
       "y": 324,
       "sizeMm": 80,
       "yawDeg": 0,
-      "spatialHint": "前方约 4.4 米接近西侧门口立柱，请放慢脚步准备绕行。",
+      "spatialHint": "您正走在西侧通道北段，前方约 2.3 米进入立柱预警区，请放慢脚步。",
       "reason": "西侧外缘通道北段增密锚点，提前预警前方立柱与转折",
       "stage": "左侧增密新增；尺寸／朝向／位置待现场核实"
     },
@@ -233,6 +233,17 @@
       "spatialHint": "左侧是咖啡厅区域，右侧是教工之家外墙，前方约 3 米到达咖啡厅外侧停靠点。",
       "reason": "咖啡厅外侧走廊南段增密锚点，确认已顺畅进入纵向走廊并接近 4 号终点",
       "stage": "左侧增密新增；尺寸／朝向／位置待现场核实"
+    },
+    {
+      "id": 19,
+      "name": "西侧柱前预警点",
+      "x": 281,
+      "y": 307,
+      "sizeMm": 80,
+      "yawDeg": 0,
+      "spatialHint": "注意，左前方约 2 米处有西侧门口立柱，请稍微靠右侧缓行，准备绕过立柱。",
+      "reason": "西侧门口立柱正前方预警增密点，位于 14 号与 15 号之间，提前约 2.1 米预警立柱障碍",
+      "stage": "左侧增密新增；尺寸／朝向／位置待现场核实"
     }
   ],
   "routes": {
@@ -244,6 +255,7 @@
         12,
         13,
         14,
+        19,
         15,
         3,
         16,
@@ -251,7 +263,7 @@
         18,
         4
       ],
-      "lengthM": 31.92622877
+      "lengthM": 31.926236157
     },
     "full": {
       "id": "full",
@@ -261,6 +273,7 @@
         12,
         13,
         14,
+        19,
         15,
         3,
         16,
@@ -268,7 +281,7 @@
         18,
         4
       ],
-      "lengthM": 31.92622877
+      "lengthM": 31.926236157
     }
   },
   "segments": [
@@ -346,22 +359,46 @@
     },
     {
       "from": 14,
-      "to": 15,
+      "to": 19,
       "path": [
         {
           "x": 280,
           "y": 324
         },
         {
+          "x": 281,
+          "y": 307
+        }
+      ],
+      "lengthM": 2.270584849,
+      "turn": "straight",
+      "signedTurnDeg": -1.675990406,
+      "startHeadingDeg": 3.366460663,
+      "endHeadingDeg": 3.366460663,
+      "interiorTurns": [],
+      "hasUnmarkedTurns": false,
+      "verified": false,
+      "distanceKind": "drawing",
+      "turnBasis": "previous-route-segment"
+    },
+    {
+      "from": 19,
+      "to": 15,
+      "path": [
+        {
+          "x": 281,
+          "y": 307
+        },
+        {
           "x": 282,
           "y": 291
         }
       ],
-      "lengthM": 4.408073401,
+      "lengthM": 2.137495939,
       "turn": "straight",
-      "signedTurnDeg": -1.57422181,
-      "startHeadingDeg": 3.468229259,
-      "endHeadingDeg": 3.468229259,
+      "signedTurnDeg": 0.209873712,
+      "startHeadingDeg": 3.576334375,
+      "endHeadingDeg": 3.576334375,
       "interiorTurns": [],
       "hasUnmarkedTurns": false,
       "verified": false,
@@ -383,7 +420,7 @@
       ],
       "lengthM": 2.21910893,
       "turn": "left",
-      "signedTurnDeg": -36.203455531,
+      "signedTurnDeg": -36.311560647,
       "startHeadingDeg": 327.264773728,
       "endHeadingDeg": 327.264773728,
       "interiorTurns": [],
@@ -494,7 +531,7 @@
     "dataUrl": "https://cinq929.github.io/college-1f-lab/architecture/floorplan.json",
     "guideUrl": "https://cinq929.github.io/college-1f-lab/guide.html",
     "accessedOn": "2026-11-14",
-    "floorplanSha256": "b5a1243547bf076a4ddff59f93acb023e500fd38e6fad94bbf5e0653bd5b70f0",
+    "floorplanSha256": "a2fcdebf7131c28878bbe1ebd4d85c78af7621cf1b561297ab9ca2818fab0e1f",
     "algorithm": "原空间导览 A*，按图上通行区检查并进行视线简化",
     "coordinateSystem": "图像 x 向右、y 向下；航向 0° 朝图上、90° 朝图右"
   },
