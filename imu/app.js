@@ -1,11 +1,56 @@
 import {imuReceiver} from './receiver.js';
 import {mountYawControls} from './yaw-controls.js';
 import {clearYawReference, yawEvents, yawTracker} from './yaw-session.js';
+import {SpatialCue} from './spatial-audio.js';
 
 const renderToolsYaw = mountYawControls(document.getElementById('tools-yaw-controls'));
 let renderStartYaw;
 window.guideYawReady = () => yawTracker.snapshot().usable;
 window.clearGuideYawReference = clearYawReference;
+let navAudioCtx = null, navSpatialCue = null;
+function stopGuideSpatialCue() {
+  navSpatialCue?.stop();
+}
+async function startGuideSpatialCue(targetDeg) {
+  stopGuideSpatialCue();
+  if (!Number.isFinite(targetDeg) || !yawTracker.snapshot().usable) return false;
+  if (!yawTracker.setTarget(targetDeg)) return false;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    if (!navAudioCtx || navAudioCtx.state === 'closed') {
+      navSpatialCue?.dispose();
+      navSpatialCue = null;
+      navAudioCtx = new AC();
+    }
+    if (navAudioCtx.state !== 'running') await navAudioCtx.resume();
+    navSpatialCue ??= new SpatialCue(navAudioCtx);
+    return navSpatialCue.start(yawTracker.snapshot());
+  } catch {
+    stopGuideSpatialCue();
+    return false;
+  }
+}
+window.startGuideSpatialCue = startGuideSpatialCue;
+window.stopGuideSpatialCue = stopGuideSpatialCue;
+yawEvents.addEventListener('change', () => {
+  if (!navSpatialCue || navSpatialCue.state !== 'playing') return;
+  const snap = yawTracker.snapshot();
+  if (!snap.usable || snap.targetDeg === null || document.hidden || navAudioCtx?.state !== 'running') {
+    stopGuideSpatialCue();
+    return;
+  }
+  navSpatialCue.update(snap);
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopGuideSpatialCue(); });
+window.addEventListener('pagehide', () => {
+  stopGuideSpatialCue();
+  navSpatialCue?.dispose();
+  navSpatialCue = null;
+  void navAudioCtx?.close();
+  navAudioCtx = null;
+});
+
 function renderStartCalibration() {
   const root = document.getElementById('start-yaw-controls');
   renderStartYaw = root ? mountYawControls(root) : null;
