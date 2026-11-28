@@ -107,6 +107,7 @@ function audioStatus(spatial, speech = speechStatus) {
 function cancelPrompt() {
   playback++;
   if (activeTone) activeTone.cancel();
+  window.stopGuideSpatialCue?.();
   const synth=window.speechSynthesis,job=activeSpeech;
   activeSpeech=null;
   if(job){clearTimeout(job.watchdog);clearTimeout(job.retry);}
