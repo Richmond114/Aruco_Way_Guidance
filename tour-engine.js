@@ -85,22 +85,15 @@
 
     function observe(id) {
       if (!isId(id) || !ids.has(id)) return result('unknown', id, {reason: 'unregistered-marker'});
-      if (awaitingReconfirmation) {
-        if (id !== order[cursor]) return result('unexpected', id, {reason: 'confirm-saved-station'});
-        lastConfirmedAt = timestamp();
-        awaitingReconfirmation = false;
-        return result(cursor === order.length - 1 ? 'complete' : 'accepted', id, {reconfirmed: true});
-      }
-      // Check the present station before the next target: holding a code in view cannot advance twice.
-      if (cursor >= 0 && id === order[cursor]) return result('repeat', id);
-      if (cursor === order.length - 1) return result('unexpected', id, {reason: 'route-completed'});
-      if (id !== order[cursor + 1]) {
-        return result('unexpected', id, {reason: cursor === -1 ? 'start-required' : 'unexpected-station'});
-      }
-      const confirmedAt = timestamp();
-      cursor += 1;
-      lastConfirmedAt = confirmedAt;
-      return result(cursor === order.length - 1 ? 'complete' : 'accepted', id);
+      const targetIdx = order.indexOf(id);
+      if (targetIdx === -1) return result('unexpected', id, {reason: 'not-in-route'});
+      // Holding the exact same marker in view should not spam repeated announcements.
+      if (!awaitingReconfirmation && cursor === targetIdx) return result('repeat', id);
+      const reconfirmed = awaitingReconfirmation && cursor === targetIdx;
+      cursor = targetIdx;
+      awaitingReconfirmation = false;
+      lastConfirmedAt = timestamp();
+      return result(cursor === order.length - 1 ? 'complete' : 'accepted', id, {reconfirmed});
     }
 
     if (saved !== undefined && saved !== null) resume(saved);

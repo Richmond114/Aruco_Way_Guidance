@@ -65,7 +65,7 @@ function instruction(id,result){
  const direction=leg?.turn;
  item.travel=direction==='left'?'到此处后左转':direction==='right'?'到此处后右转':id===route().order[0]?'起步沿通道朝向 ID '+s.expectedId:'沿当前通道继续';
  // 相对转向以使用者已确认的路线来向为前提，不从相机画面或 IMU 猜测人体朝向。
- const baseHeading=segment(route().order[0],route().order[1])?.startHeadingDeg;const hasDynamic=ui.aligned&&!ui.voiceOnly&&window.guideYawReady?.()&&leg&&Number.isFinite(baseHeading)&&['left','right'].includes(direction);if(hasDynamic){item.dynamicTargetDeg=((leg.startHeadingDeg-baseHeading+540)%360)-180;}else if(ui.aligned&&['left','right'].includes(direction)){item.direction=direction;}
+ const baseHeading=segment(route().order[0],route().order[1])?.startHeadingDeg;const hasDynamic=!ui.voiceOnly&&window.guideYawReady?.()&&leg&&Number.isFinite(baseHeading)&&['left','right'].includes(direction);if(hasDynamic){item.dynamicTargetDeg=((leg.startHeadingDeg-baseHeading+540)%360)-180;}else if(['left','right'].includes(direction)){item.direction=direction;}
  item.directionInMessage=true;item.audioUrl='audio/station_'+id+'.mp3';item.voiceDirection=(['left','right'].includes(direction)?direction:'front');
  const hint=m?.spatialHint?m.spatialHint:'';item.spatialHint=hint;item.message='您现在位于'+spokenName(m)+'。'+hint+(leg?walkingInstruction(leg)+'，到达'+spokenName(next)+'。':'请沿通道前往'+spokenName(next)+'。');
  return item;
