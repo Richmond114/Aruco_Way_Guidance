@@ -240,7 +240,7 @@ function speak(message, token) {
       // 语音使用同义词，避免部分中文语音引擎把“前行”的“行”读成 háng。
       const utterance=new SpeechSynthesisUtterance(message.replace(/前行/g,'前进'));
       job.utterance=utterance;
-      utterance.lang='zh-CN';utterance.rate=0.92;utterance.volume=1;
+      utterance.lang='zh-CN';utterance.rate=1.2;utterance.volume=1;
       const voices=synth.getVoices?.()||[];
       const voice=voices.find(v=>/^zh[-_]CN$/i.test(v.lang))||voices.find(v=>/^zh\b/i.test(v.lang));
       if(voice){utterance.voice=voice;utterance.lang=voice.lang;}
