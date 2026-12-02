@@ -57,7 +57,7 @@ function instruction(id,result){
  const m=marker(id),s=state(),item={name:m?.name||'未登记标记 '+id,message:'',result,markerId:id};
  const registered=window.GUIDE_LOCATIONS?.[id];
  if(registered?.reserved){item.name=registered.name;item.message=registered.message;return item}
- if(s.completed){const hint=m?.spatialHint?m.spatialHint:'';item.spatialHint=hint;item.audioUrl='audio/station_'+id+'.mp3?v=fast2';item.voiceDirection='front';item.message=(m?.actionPrompt||'已到达终点。')+hint;return item}
+ if(s.completed){const hint=m?.spatialHint?m.spatialHint:'';item.spatialHint=hint;item.audioUrl='audio/station_'+id+'.mp3?v=fast3';item.voiceDirection='front';item.message=(m?.actionPrompt||'已到达终点。')+hint;return item}
  if(result.status==='unknown'){item.message='该标记未登记，请重新扫描路线标记。';return item}
  if(result.status==='unexpected'){item.message='您现在位于'+spokenName(m)+'。请停下确认路线，'+(s.awaitingReconfirmation?'请重新扫描':'下一站应为')+spokenName(marker(s.expectedId))+'。';return item}
  if(s.awaitingReconfirmation){item.message='请重新扫描'+spokenName(marker(s.expectedId))+'，确认当前位置。';return item}
@@ -66,7 +66,7 @@ function instruction(id,result){
  item.travel=direction==='left'?'到此处后左转':direction==='right'?'到此处后右转':id===route().order[0]?'起步沿通道朝向 ID '+s.expectedId:'沿当前通道继续';
  // 相对转向以使用者已确认的路线来向为前提，不从相机画面或 IMU 猜测人体朝向。
  const baseHeading=segment(route().order[0],route().order[1])?.startHeadingDeg;const hasDynamic=!ui.voiceOnly&&window.guideYawReady?.()&&leg&&Number.isFinite(baseHeading)&&['left','right'].includes(direction);if(hasDynamic){item.dynamicTargetDeg=((leg.startHeadingDeg-baseHeading+540)%360)-180;}else if(['left','right'].includes(direction)){item.direction=direction;}
- item.directionInMessage=true;item.audioUrl='audio/station_'+id+'.mp3?v=fast2';item.voiceDirection=(['left','right'].includes(direction)?direction:'front');
+ item.directionInMessage=true;item.audioUrl='audio/station_'+id+'.mp3?v=fast3';item.voiceDirection=(['left','right'].includes(direction)?direction:'front');
  const hint=m?.spatialHint?m.spatialHint:'';item.spatialHint=hint;const act=m?.actionPrompt||(leg?walkingInstruction(leg)+'，到'+spokenName(next)+'。':'沿通道前往'+spokenName(next)+'。');item.message=act+hint;
  return item;
 }
