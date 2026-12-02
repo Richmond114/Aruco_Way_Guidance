@@ -69,14 +69,14 @@
     {
       "id": 3,
       "name": "西侧横向通道口",
-      "x": 273,
+      "x": 282,
       "y": 277,
       "sizeMm": 80,
       "yawDeg": 0,
-      "reason": "转向咖啡厅外侧通道；现场核查柱子与门扇",
+      "reason": "移至立柱东侧直角拐角处，直行过柱后在此右转 90° 进入东西横向通道",
       "stage": "新版候选；ID 与旧图独立；尺寸／朝向／位置未现场核实",
       "spatialHint": "西侧横向通道口，左侧通往工坊和卫生间。",
-      "actionPrompt": "右转，直行 3.5 米进横向通道。"
+      "actionPrompt": "右转九十度，直行 2.3 米进横向通道。"
     },
     {
       "id": 4,
@@ -198,15 +198,15 @@
     },
     {
       "id": 15,
-      "name": "西侧柱旁转折点",
+      "name": "西侧柱旁通过点",
       "x": 282,
       "y": 291,
       "sizeMm": 80,
       "yawDeg": 0,
-      "spatialHint": "左侧紧邻门口立柱。",
-      "reason": "西侧门口柱东侧绕行拐点，消除 2 到 3 号间未标记转折",
+      "spatialHint": "左侧紧邻门口立柱，保持直行即可通过。",
+      "reason": "西侧门口柱东侧直行通过点，沿直线继续向北 1.9 米即到 3 号直角转弯点",
       "stage": "左侧增密新增；尺寸／朝向／位置待现场核实",
-      "actionPrompt": "向左前方转，走 2.2 米到横向通道口。"
+      "actionPrompt": "直行 1.9 米到横向通道口。"
     },
     {
       "id": 16,
@@ -274,7 +274,7 @@
         18,
         4
       ],
-      "lengthM": 31.926236157
+      "lengthM": 30.375148921
     },
     "full": {
       "id": "full",
@@ -292,7 +292,7 @@
         18,
         4
       ],
-      "lengthM": 31.926236157
+      "lengthM": 30.375148921
     }
   },
   "segments": [
@@ -425,15 +425,15 @@
           "y": 291
         },
         {
-          "x": 273,
+          "x": 282,
           "y": 277
         }
       ],
-      "lengthM": 2.21910893,
-      "turn": "left",
-      "signedTurnDeg": -36.311560647,
-      "startHeadingDeg": 327.264773728,
-      "endHeadingDeg": 327.264773728,
+      "lengthM": 1.866666667,
+      "turn": "straight",
+      "signedTurnDeg": -3.576334375,
+      "startHeadingDeg": 0,
+      "endHeadingDeg": 0,
       "interiorTurns": [],
       "hasUnmarkedTurns": false,
       "verified": false,
@@ -445,7 +445,7 @@
       "to": 16,
       "path": [
         {
-          "x": 273,
+          "x": 282,
           "y": 277
         },
         {
@@ -453,11 +453,11 @@
           "y": 276
         }
       ],
-      "lengthM": 3.469229822,
+      "lengthM": 2.270584849,
       "turn": "right",
-      "signedTurnDeg": 120.53262811,
-      "startHeadingDeg": 87.797401838,
-      "endHeadingDeg": 87.797401838,
+      "signedTurnDeg": 86.633539337,
+      "startHeadingDeg": 86.633539337,
+      "endHeadingDeg": 86.633539337,
       "interiorTurns": [],
       "hasUnmarkedTurns": false,
       "verified": false,
@@ -479,7 +479,7 @@
       ],
       "lengthM": 3.333333333,
       "turn": "straight",
-      "signedTurnDeg": 2.202598162,
+      "signedTurnDeg": 3.366460663,
       "startHeadingDeg": 90,
       "endHeadingDeg": 90,
       "interiorTurns": [],
@@ -542,7 +542,7 @@
     "dataUrl": "https://cinq929.github.io/college-1f-lab/architecture/floorplan.json",
     "guideUrl": "https://cinq929.github.io/college-1f-lab/guide.html",
     "accessedOn": "2026-11-14",
-    "floorplanSha256": "9f900eab66b0a164078f2b8d0dadd41960df28b228dd2257570fd730d0c19c54",
+    "floorplanSha256": "4003c3e54649e0a9035230d231566be69abb74cd141f7e66f23c7c874719cb0e",
     "algorithm": "原空间导览 A*，按图上通行区检查并进行视线简化",
     "coordinateSystem": "图像 x 向右、y 向下；航向 0° 朝图上、90° 朝图右"
   },
